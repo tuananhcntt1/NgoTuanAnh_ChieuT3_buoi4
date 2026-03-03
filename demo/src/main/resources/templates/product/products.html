@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layout :: head('List products')}"></head>
+<body>
+<div th:replace="~{_layout :: topbar}"></div>
+<div class="container body-content">
+    <p th:if="${message}" class="alert alert-success" th:text="${message}"></p>
+    <div th:if="${q != null and !#strings.isEmpty(q)}" class="alert alert-info d-flex justify-content-between align-items-center">
+        <span th:text="|Ket qua tim kiem cho: ${q}|"></span>
+        <a th:href="@{/products}" class="btn btn-sm btn-outline-secondary">Bo loc</a>
+    </div>
+
+    <a th:href="@{/products/create}" class="btn btn-primary mb-3">Create New Product</a>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Image</th>
+            <th scope="col">Category Name</th>
+            <th scope="col"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(listproduct)}">
+            <td colspan="6">No products</td>
+        </tr>
+        <tr th:each="product : ${listproduct}">
+            <th scope="row" th:text="${product.id}"></th>
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.price}"></td>
+            <td>
+                <img height="120" width="150"
+                     th:src="${product.image != null ? '/images/' + product.image : 'https://placehold.co/150x120?text=No+Image'}"
+                     alt="Product Image">
+            </td>
+            <td th:text="${product.category != null ? product.category.name : ''}"></td>
+            <td class="d-flex gap-2">
+                <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-secondary">Edit</a>
+                <form th:action="@{/products/delete/{id}(id=${product.id})}" method="post">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div th:replace="~{_layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layout :: head('Create product')}"></head>
+<body>
+<div th:replace="~{_layout :: topbar}"></div>
+<div class="container body-content">
+    <h3 class="mb-3">Create New Product</h3>
+    <form th:action="@{/products/create}" th:object="${product}" method="post" enctype="multipart/form-data" class="col-md-6">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input id="name" class="form-control" type="text" th:field="*{name}" placeholder="product Name">
+            <div class="alert alert-warning mt-2 mb-0" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input id="price" class="form-control" type="number" th:field="*{price}" placeholder="price">
+            <div class="alert alert-warning mt-2 mb-0" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="image" class="form-label">Image</label>
+            <input class="form-control" type="file" id="image" name="imageProduct" accept="image/png,image/jpeg,image/jpg">
+            <div class="alert alert-warning mt-2 mb-0" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" th:field="*{category.id}" class="form-control">
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+            <div class="alert alert-warning mt-2 mb-0" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+        </div>
+
+        <input type="submit" class="btn btn-success" value="Add Product">
+    </form>
+</div>
+<div th:replace="~{_layout :: footer}"></div>
+</body>
+</html>
